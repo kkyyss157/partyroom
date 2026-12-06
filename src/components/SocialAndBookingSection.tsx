@@ -1,4 +1,4 @@
-import { CheckCircle2, ExternalLink, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CalendarCheck2, CheckCircle2, Copy, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { GENERATED_IMAGES } from '../data/defaultSiteData';
 import { ReservationInquiry, SiteContent, SpaceZone } from '../types/site';
@@ -29,6 +29,13 @@ export function SocialAndBookingSection({
   const [message, setMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastSummaryText, setLastSummaryText] = useState('');
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  const naverBookingUrl =
+    content.socialLinks.naverBookingUrl ||
+    content.socialLinks.naverMapUrl ||
+    'https://map.naver.com/p/entry/place/1197523258?placePath=%2Fbooking';
 
   useEffect(() => {
     if (preselectedSpaceId) {
@@ -36,7 +43,7 @@ export function SocialAndBookingSection({
     }
   }, [preselectedSpaceId]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -52,6 +59,27 @@ export function SocialAndBookingSection({
     if (!date) {
       setErrorMsg('희망 날짜를 선택해 주세요.');
       return;
+    }
+
+    const selectedSpaceName = spaces.find((s) => s.id === spaceId)?.name ?? '전체 공간 단독 대관';
+    const summaryText = [
+      `[${content.brandName} 예약 요청 메모]`,
+      `• 예약자: ${name.trim()} (${phone.trim()})`,
+      `• 희망 일정: ${date} / ${timeSlot}`,
+      `• 예상 인원: ${guestCount}명`,
+      `• 희망 공간: ${selectedSpaceName}`,
+      `• 모임 성격: ${purpose}`,
+      message.trim() ? `• 요청 사항: ${message.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    setLastSummaryText(summaryText);
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopiedSummary(true);
+    } catch {
+      setCopiedSummary(false);
     }
 
     onSubmitInquiry({
@@ -71,10 +99,14 @@ export function SocialAndBookingSection({
   };
 
   const socialFeedImages = [
-    { src: GENERATED_IMAGES.hero, caption: '이든앤스페이스 4층 데일리가든 메인 홀' },
-    { src: GENERATED_IMAGES.mainHall, caption: '기준 4인 · 최대 12인 프라이빗 라운지' },
-    { src: GENERATED_IMAGES.diningRoom, caption: '실내 테라스 & 브라이덜 샤워 테이블' },
-    { src: GENERATED_IMAGES.styling, caption: '기념일 · 생일 파티 테이블 스타일링' },
+    { src: GENERATED_IMAGES.mainHall, caption: '20평 단독 메인 홀 · 대형 테이블 & TV·게임기' },
+    { src: GENERATED_IMAGES.diningRoom, caption: '사계절 실내 테라스 · 전기그릴 바비큐 존' },
+    { src: GENERATED_IMAGES.terrace, caption: '네이비 소파 & 아트 포스터월 포토존' },
+    { src: GENERATED_IMAGES.styling, caption: '인덕션 2구 취사 주방 · 와인잔·전자레인지' },
+    { src: GENERATED_IMAGES.terraceWindow, caption: '동탄 시티뷰 창가 인조잔디 캠핑석' },
+    { src: GENERATED_IMAGES.hallWide, caption: '최대 12인 모임 가능한 넓은 실내 전경' },
+    { src: GENERATED_IMAGES.sofaCorner, caption: '따스한 플로어 조명 감성 소파 코너' },
+    { src: GENERATED_IMAGES.restroom, caption: '청결하게 관리되는 마블 타일 전용 화장실' },
   ];
 
   return (
@@ -85,76 +117,39 @@ export function SocialAndBookingSection({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <p className="text-xs font-medium tracking-wider" style={{ color: 'var(--dg-accent)' }}>
-                소셜 미디어 연동
+                공간 아카이브 · 네이버 연동
               </p>
               <h2
                 className="font-display text-2xl sm:text-3xl font-semibold"
                 style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
               >
-                인스타그램 & 실시간 채널 아카이브
+                실제 공간 갤러리
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={content.socialLinks.instagramUrl}
+                href={naverBookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0"
                 style={{
-                  backgroundColor: 'var(--dg-card)',
-                  borderColor: 'var(--dg-border)',
-                  color: 'var(--dg-text)',
+                  backgroundColor: 'var(--dg-accent)',
                   borderRadius: 'var(--dg-radius)',
                 }}
               >
-                <Instagram className="w-4 h-4" style={{ color: 'var(--dg-accent)' }} />
-                <span>{content.socialLinks.instagramHandle}</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-60" />
-              </a>
-
-              <a
-                href={content.socialLinks.kakaoChannelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border whitespace-nowrap shrink-0"
-                style={{
-                  backgroundColor: 'var(--dg-card)',
-                  borderColor: 'var(--dg-border)',
-                  color: 'var(--dg-text)',
-                  borderRadius: 'var(--dg-radius)',
-                }}
-              >
-                <MessageCircle className="w-4 h-4" style={{ color: 'var(--dg-accent)' }} />
-                <span>카카오톡 채널 상담</span>
-              </a>
-
-              <a
-                href={content.socialLinks.naverBlogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium border whitespace-nowrap shrink-0"
-                style={{
-                  backgroundColor: 'var(--dg-card)',
-                  borderColor: 'var(--dg-border)',
-                  color: 'var(--dg-text)',
-                  borderRadius: 'var(--dg-radius)',
-                }}
-              >
-                <span>네이버 블로그</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                <CalendarCheck2 className="w-4 h-4" />
+                <span>네이버 실시간 예약</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {socialFeedImages.map((item) => (
-              <a
-                key={item.caption}
-                href={content.socialLinks.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block border overflow-hidden"
+              <div
+                key={item.src}
+                className="group border overflow-hidden"
                 style={{
                   backgroundColor: 'var(--dg-card)',
                   borderColor: 'var(--dg-border)',
@@ -168,10 +163,7 @@ export function SocialAndBookingSection({
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <p className="p-3.5 text-xs leading-snug line-clamp-1" style={{ color: 'var(--dg-muted)' }}>
-                  {item.caption}
-                </p>
-              </a>
+              </div>
             ))}
           </div>
         </div>
@@ -186,17 +178,53 @@ export function SocialAndBookingSection({
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <p className="text-xs font-medium tracking-wider" style={{ color: 'var(--dg-accent)' }}>
-                예약 및 오시는 길
+                네이버 예약 연동 · 오시는 길
               </p>
               <h2
                 className="font-display text-2xl sm:text-3xl font-semibold"
                 style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
               >
-                프라이빗 대관 예약 문의
+                실시간 일정 확인 및 예약
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
-                원하시는 날짜와 공간 존을 선택해 남겨주시면, 담당 디렉터가 당일 내 확정 가능 여부와 맞춤 스타일링 견적을 안내해 드립니다.
+                네이버 예약 시스템을 통해 실시간 잔여 일정 확인과 즉시 예약·결제가 가능하며, 예약 확정 시 네이버 알림·톡톡으로 바로 안내해 드립니다.
               </p>
+            </div>
+
+            <div
+              className="border p-5 space-y-3"
+              style={{
+                backgroundColor: 'var(--dg-card)',
+                borderColor: 'var(--dg-accent)',
+                borderRadius: 'var(--dg-radius)',
+              }}
+            >
+              <p className="text-xs font-semibold" style={{ color: 'var(--dg-accent)' }}>
+                네이버 스마트플레이스 공식 예약
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--dg-text)' }}>
+                낮 타임(12:00–17:00) · 올데이(12:00–22:00) · 올나잇(19:00–익일 10:00) 실시간 예약 가능
+              </p>
+              <a
+                href={naverBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white transition-colors duration-150"
+                style={{
+                  backgroundColor: 'var(--dg-accent)',
+                  borderRadius: 'var(--dg-radius)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--dg-accent-hover)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--dg-accent)';
+                }}
+              >
+                <CalendarCheck2 className="w-4 h-4" />
+                <span>네이버 예약 바로가기</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
 
             <div
@@ -282,25 +310,76 @@ export function SocialAndBookingSection({
             }}
           >
             {submitted ? (
-              <div className="py-10 text-center space-y-4">
-                <CheckCircle2 className="w-10 h-10 mx-auto" style={{ color: 'var(--dg-accent)' }} />
-                <h3 className="font-display text-xl font-semibold" style={{ color: 'var(--dg-text)' }}>
-                  예약 문의가 정상 접수되었습니다
-                </h3>
-                <p className="text-sm max-w-md mx-auto leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
-                  남겨주신 일정과 공간 구성을 확인한 뒤 영업시간 기준 2시간 이내에 연락드리겠습니다.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="px-5 py-2.5 text-sm font-medium text-white"
-                  style={{
-                    backgroundColor: 'var(--dg-accent)',
-                    borderRadius: 'var(--dg-radius)',
-                  }}
-                >
-                  추가 문의 작성하기
-                </button>
+              <div className="py-6 space-y-5">
+                <div className="text-center space-y-3">
+                  <CheckCircle2 className="w-10 h-10 mx-auto" style={{ color: 'var(--dg-accent)' }} />
+                  <h3 className="font-display text-xl font-semibold" style={{ color: 'var(--dg-text)' }}>
+                    예약 요청 메모가 준비되었습니다
+                  </h3>
+                  <p className="text-sm max-w-md mx-auto leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
+                    {copiedSummary
+                      ? '입력하신 예약 정보가 클립보드에 자동 복사되었습니다. 아래 버튼을 눌러 네이버 예약 요청사항 또는 톡톡에 그대로 붙여넣고 최종 예약을 완료해 주세요.'
+                      : '아래 버튼을 눌러 네이버 예약 페이지에서 날짜와 패키지를 선택해 최종 예약을 확정해 주세요.'}
+                  </p>
+                </div>
+
+                {lastSummaryText && (
+                  <pre
+                    className="p-4 text-xs leading-relaxed border whitespace-pre-wrap"
+                    style={{
+                      backgroundColor: 'var(--dg-surface)',
+                      borderColor: 'var(--dg-border)',
+                      color: 'var(--dg-text)',
+                      borderRadius: 'var(--dg-radius)',
+                    }}
+                  >
+                    {lastSummaryText}
+                  </pre>
+                )}
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                  <a
+                    href={naverBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white"
+                    style={{
+                      backgroundColor: 'var(--dg-accent)',
+                      borderRadius: 'var(--dg-radius)',
+                    }}
+                  >
+                    <CalendarCheck2 className="w-4 h-4" />
+                    <span>네이버 예약 페이지에서 확정하기</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!lastSummaryText) return;
+                      await navigator.clipboard.writeText(lastSummaryText);
+                      setCopiedSummary(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-medium border"
+                    style={{
+                      borderColor: 'var(--dg-border)',
+                      color: 'var(--dg-text)',
+                      borderRadius: 'var(--dg-radius)',
+                    }}
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{copiedSummary ? '메모 복사됨' : '메모 다시 복사'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="px-4 py-3 text-xs font-medium"
+                    style={{ color: 'var(--dg-muted)' }}
+                  >
+                    다시 작성
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -502,7 +581,7 @@ export function SocialAndBookingSection({
                     e.currentTarget.style.backgroundColor = 'var(--dg-accent)';
                   }}
                 >
-                  예약 가능 일정 및 견적 문의하기
+                  예약 메모 복사 후 네이버 예약 진행하기
                 </button>
               </form>
             )}

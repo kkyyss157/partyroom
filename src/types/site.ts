@@ -31,6 +31,7 @@ export interface SocialLinks {
   kakaoChannelUrl: string;
   naverBlogUrl: string;
   naverMapUrl: string;
+  naverBookingUrl: string;
 }
 
 export interface SiteContent {

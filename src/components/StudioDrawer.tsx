@@ -809,6 +809,25 @@ export function StudioDrawer({
                       </div>
                     </div>
 
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-stone-700">파티룸 실제 사진 선택</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {IMAGE_PRESET_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => onUpdateSpace(activeSpaceForEdit.id, { image: opt.url })}
+                            className={`w-14 h-10 rounded overflow-hidden border-2 ${
+                              activeSpaceForEdit.image === opt.url ? 'border-purple-700' : 'border-stone-200'
+                            }`}
+                            title={opt.label}
+                          >
+                            <img src={opt.url} alt={opt.label} className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     <div className="space-y-1">
                       <label className="block text-xs font-medium text-stone-700">공간 설명</label>
                       <textarea
@@ -834,6 +853,19 @@ export function StudioDrawer({
                       onChange={(e) =>
                         onUpdateContent({
                           socialLinks: { ...siteData.content.socialLinks, instagramHandle: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-stone-700">네이버 예약 링크</label>
+                    <input
+                      type="url"
+                      value={siteData.content.socialLinks.naverBookingUrl}
+                      onChange={(e) =>
+                        onUpdateContent({
+                          socialLinks: { ...siteData.content.socialLinks, naverBookingUrl: e.target.value },
                         })
                       }
                       className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"

@@ -2,37 +2,73 @@ import { AppSiteData, ThemePreset } from '../types/site';
 
 export const GENERATED_IMAGES = {
   hero: '/assets/aistudio/image_94e7f977.png',
-  mainHall: '/src/assets/images/space_main_hall_1796533380388.jpg',
-  diningRoom: '/src/assets/images/space_dining_room_1796533381080.jpg',
-  terrace: '/src/assets/images/space_terrace_lounge_1796533381601.jpg',
-  styling: '/src/assets/images/post_party_styling_1796533381492.jpg',
+  mainHall: '/assets/aistudio/KakaoTalk_20261124_112924012_fda5d261.jpg',
+  diningRoom: '/assets/aistudio/KakaoTalk_20261124_112924012_02_9e60f602.jpg',
+  terrace: '/assets/aistudio/KakaoTalk_20261124_112924012_03_74751379.jpg',
+  styling: '/assets/aistudio/KakaoTalk_20261124_112924012_04_7da80015.jpg',
+  hallWide: '/assets/aistudio/KakaoTalk_20261124_112924012_06_11b4b9f2.jpg',
+  loungeAngle: '/assets/aistudio/KakaoTalk_20261124_112924012_01_36b3ccee.jpg',
+  sofaCorner: '/assets/aistudio/KakaoTalk_20261124_112924012_09_dec9cc86.jpg',
+  terraceWindow: '/assets/aistudio/KakaoTalk_20261124_112924012_07_22a3a828.jpg',
+  terraceDecor: '/assets/aistudio/KakaoTalk_20261124_112924012_08_1b2d7f8c.jpg',
+  restroom: '/assets/aistudio/KakaoTalk_20261124_112924012_05_e3b9daef.jpg',
 } as const;
 
 export const IMAGE_PRESET_OPTIONS = [
   {
     id: 'hero',
-    label: '메인 보태니컬 다이닝 홀',
+    label: '메인 대표 배너 이미지',
     url: GENERATED_IMAGES.hero,
   },
   {
     id: 'mainHall',
-    label: '아이보리 라운지 & 플라워',
+    label: '메인 파티 홀 전경 (테이블·TV)',
     url: GENERATED_IMAGES.mainHall,
   },
   {
     id: 'diningRoom',
-    label: '온실 브라이덜 샤워 테이블',
+    label: '실내 테라스 & 전기그릴 바비큐',
     url: GENERATED_IMAGES.diningRoom,
   },
   {
     id: 'terrace',
-    label: '트와일라잇 가든 테라스',
+    label: '네이비 소파 라운지 & 포토월',
     url: GENERATED_IMAGES.terrace,
   },
   {
     id: 'styling',
-    label: '무화과 케이크 & 퍼플 아네모네',
+    label: '인덕션 주방 & 와인잔·식기',
     url: GENERATED_IMAGES.styling,
+  },
+  {
+    id: 'hallWide',
+    label: '입구 · 홀 · 테라스 넓은 전경',
+    url: GENERATED_IMAGES.hallWide,
+  },
+  {
+    id: 'loungeAngle',
+    label: '다이닝 테이블 & 소파 라운지',
+    url: GENERATED_IMAGES.loungeAngle,
+  },
+  {
+    id: 'sofaCorner',
+    label: '스탠드 조명 & 소파 감성 코너',
+    url: GENERATED_IMAGES.sofaCorner,
+  },
+  {
+    id: 'terraceWindow',
+    label: '창가 인조잔디 테라스 캠핑석',
+    url: GENERATED_IMAGES.terraceWindow,
+  },
+  {
+    id: 'terraceDecor',
+    label: '실내 테라스 파티 가랜드 전경',
+    url: GENERATED_IMAGES.terraceDecor,
+  },
+  {
+    id: 'restroom',
+    label: '깔끔한 마블 타일 전용 화장실',
+    url: GENERATED_IMAGES.restroom,
   },
 ];
 
@@ -177,7 +213,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
     heroImage: GENERATED_IMAGES.hero,
     heroImageCaption: '동탄 파티룸 데일리가든 · 경기도 화성시 동탄영천로 105 이든앤스페이스 4층',
     aboutKicker: '공간 철학',
-    aboutTitle: '동탄에서 만나는 우리만의 프라이빗 가든 라운지',
+    aboutTitle: '동탄에서 만나는 우리만의\n프라이빗 가든 라운지',
     aboutLead:
       '파티룸 데일리가든은 경기도 화성시 동탄영천로 105 이든앤스페이스 4층에 자리한 약 20평 규모의 단독 프라이빗 파티 공간입니다.',
     aboutBody:
@@ -197,6 +233,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       kakaoChannelUrl: 'https://pf.kakao.com',
       naverBlogUrl: 'https://blog.naver.com',
       naverMapUrl: 'https://map.naver.com/p/entry/place/1197523258',
+      naverBookingUrl: 'https://map.naver.com/p/entry/place/1197523258?placePath=%2Fbooking',
     },
   },
   spaces: [
@@ -218,7 +255,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
         '지하 주차장 1대 무료 지원 (B2층 47번 기둥 앞 9호기 엘리베이터)',
       ],
       image: GENERATED_IMAGES.mainHall,
-      imageAlt: '파티룸 데일리가든 메인 라운지 공간',
+      imageAlt: '파티룸 데일리가든 메인 파티 홀 전경과 대형 테이블, 소파, TV',
     },
     {
       id: 'space-dining-room',
@@ -238,7 +275,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
         '올데이 패키지 (12:00 – 22:00) 여유로운 종일 이용 가능',
       ],
       image: GENERATED_IMAGES.diningRoom,
-      imageAlt: '실내 테라스와 다이닝 테이블 세팅',
+      imageAlt: '인조잔디와 캠핑 의자, 전기그릴이 준비된 실내 테라스 바비큐 존',
     },
     {
       id: 'space-terrace-lounge',
@@ -258,7 +295,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
         '화성 · 동탄 · 오산 · 용인 남부권 접근성 우수',
       ],
       image: GENERATED_IMAGES.terrace,
-      imageAlt: '야간 조명이 은은한 데일리가든 라운지 테라스 분위기',
+      imageAlt: '따뜻한 플로어 조명과 네이비 소파가 마련된 프라이빗 라운지 공간',
     },
   ],
   posts: [
@@ -276,7 +313,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       author: '데일리가든 운영팀',
       publishedAt: '2026-12-01',
       readTime: '3분 읽기',
-      coverImage: GENERATED_IMAGES.diningRoom,
+      coverImage: GENERATED_IMAGES.loungeAngle,
       featured: true,
       published: true,
       tags: ['동탄파티룸', '브라이덜샤워', '데일리가든'],
@@ -295,7 +332,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       author: '데일리가든 운영팀',
       publishedAt: '2026-11-24',
       readTime: '3분 읽기',
-      coverImage: GENERATED_IMAGES.styling,
+      coverImage: GENERATED_IMAGES.diningRoom,
       featured: false,
       published: true,
       tags: ['동탄바비큐파티', '실내테라스', '보드게임'],
@@ -316,7 +353,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       author: '데일리가든 운영팀',
       publishedAt: '2026-11-18',
       readTime: '2분 읽기',
-      coverImage: GENERATED_IMAGES.hero,
+      coverImage: GENERATED_IMAGES.mainHall,
       featured: false,
       published: true,
       tags: ['동탄올나잇', '데이패키지', '대관요금'],
@@ -335,7 +372,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       author: '데일리가든 운영팀',
       publishedAt: '2026-11-09',
       readTime: '2분 읽기',
-      coverImage: GENERATED_IMAGES.terrace,
+      coverImage: GENERATED_IMAGES.terraceWindow,
       featured: false,
       published: true,
       tags: ['반려견동반파티룸', '동탄애견동반', '이용에티켓'],
@@ -354,7 +391,7 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
       author: '데일리가든 운영팀',
       publishedAt: '2026-10-28',
       readTime: '2분 읽기',
-      coverImage: GENERATED_IMAGES.mainHall,
+      coverImage: GENERATED_IMAGES.hallWide,
       featured: false,
       published: true,
       tags: ['오시는길', '동탄주차지원', '이든앤스페이스'],

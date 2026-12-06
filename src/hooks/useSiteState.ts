@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { DEFAULT_SITE_DATA } from '../data/defaultSiteData';
+import { DEFAULT_SITE_DATA, GENERATED_IMAGES } from '../data/defaultSiteData';
 import {
   AppSiteData,
   PostItem,
@@ -12,6 +12,17 @@ import {
 
 const STORAGE_KEY = 'daily_garden_site_v2';
 const LEGACY_STORAGE_KEY = 'daily_garden_site_v1';
+
+const LEGACY_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/space_main_hall_1796533380388.jpg': GENERATED_IMAGES.mainHall,
+  '/src/assets/images/space_dining_room_1796533381080.jpg': GENERATED_IMAGES.diningRoom,
+  '/src/assets/images/space_terrace_lounge_1796533381601.jpg': GENERATED_IMAGES.terrace,
+  '/src/assets/images/post_party_styling_1796533381492.jpg': GENERATED_IMAGES.styling,
+};
+
+function migrateImageUrl(url: string): string {
+  return LEGACY_IMAGE_MAP[url] ?? url;
+}
 
 function loadInitialData(): AppSiteData {
   try {
@@ -29,19 +40,39 @@ function loadInitialData(): AppSiteData {
       return DEFAULT_SITE_DATA;
     }
     const parsed = JSON.parse(raw) as Partial<AppSiteData>;
+    const mergedContent = {
+      ...DEFAULT_SITE_DATA.content,
+      ...(parsed.content ?? {}),
+      socialLinks: {
+        ...DEFAULT_SITE_DATA.content.socialLinks,
+        ...(parsed.content?.socialLinks ?? {}),
+      },
+    };
+    mergedContent.heroImage = migrateImageUrl(mergedContent.heroImage);
+    if (
+      mergedContent.aboutTitle === '동탄에서 만나는 우리만의 프라이빗 가든 라운지' ||
+      mergedContent.aboutTitle === '동탄에서 만나는\n우리만의 프라이빗 가든 라운지'
+    ) {
+      mergedContent.aboutTitle = DEFAULT_SITE_DATA.content.aboutTitle;
+    }
+    const spaces =
+      Array.isArray(parsed.spaces) && parsed.spaces.length > 0
+        ? parsed.spaces.map((s) => ({ ...s, image: migrateImageUrl(s.image) }))
+        : DEFAULT_SITE_DATA.spaces;
+    const posts = Array.isArray(parsed.posts)
+      ? parsed.posts.map((p) => ({ ...p, coverImage: migrateImageUrl(p.coverImage) }))
+      : DEFAULT_SITE_DATA.posts;
+    const seo = {
+      ...DEFAULT_SITE_DATA.seo,
+      ...(parsed.seo ?? {}),
+      ogImage: migrateImageUrl(parsed.seo?.ogImage ?? DEFAULT_SITE_DATA.seo.ogImage),
+    };
     return {
       theme: { ...DEFAULT_SITE_DATA.theme, ...(parsed.theme ?? {}) },
-      content: {
-        ...DEFAULT_SITE_DATA.content,
-        ...(parsed.content ?? {}),
-        socialLinks: {
-          ...DEFAULT_SITE_DATA.content.socialLinks,
-          ...(parsed.content?.socialLinks ?? {}),
-        },
-      },
-      spaces: Array.isArray(parsed.spaces) && parsed.spaces.length > 0 ? parsed.spaces : DEFAULT_SITE_DATA.spaces,
-      posts: Array.isArray(parsed.posts) ? parsed.posts : DEFAULT_SITE_DATA.posts,
-      seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo ?? {}) },
+      content: mergedContent,
+      spaces,
+      posts,
+      seo,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
     };
   } catch {

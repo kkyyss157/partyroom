@@ -24,8 +24,8 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
                 {content.aboutKicker}
               </p>
               <h2
-                className="font-display text-2xl sm:text-3xl font-semibold leading-snug"
-                style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
+                className="font-display text-2xl sm:text-3xl font-semibold leading-snug whitespace-pre-line break-keep"
+                style={{ color: 'var(--dg-text)', wordBreak: 'keep-all' }}
               >
                 {content.aboutTitle}
               </h2>
