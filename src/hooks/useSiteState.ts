@@ -67,6 +67,18 @@ function loadInitialData(): AppSiteData {
       ...(parsed.seo ?? {}),
       ogImage: migrateImageUrl(parsed.seo?.ogImage ?? DEFAULT_SITE_DATA.seo.ogImage),
     };
+    if (seo.metaTitle === '파티룸 데일리가든 | 동탄 프라이빗 테라스·반려견 동반 파티룸') {
+      seo.metaTitle = DEFAULT_SITE_DATA.seo.metaTitle;
+    }
+    if (
+      seo.metaDescription ===
+      '경기도 화성시 동탄영천로 105 이든앤스페이스 4층에 위치한 약 20평 단독 파티룸 데일리가든. 실내 테라스 바비큐, 보드게임 14종, 반려견 동반 가능, 데이·올나잇 패키지 운영.'
+    ) {
+      seo.metaDescription = DEFAULT_SITE_DATA.seo.metaDescription;
+    }
+    if (seo.ogTitle === '파티룸 데일리가든 | 동탄 프라이빗 단독 대관 공간') {
+      seo.ogTitle = DEFAULT_SITE_DATA.seo.ogTitle;
+    }
     return {
       theme: { ...DEFAULT_SITE_DATA.theme, ...(parsed.theme ?? {}) },
       content: mergedContent,
@@ -129,16 +141,19 @@ export function useSiteState() {
   // Sync SEO metadata & Schema.org JSON-LD to document.head
   useEffect(() => {
     const { seo } = siteData;
+    const canonicalBase = 'https://partyroom0029.netlify.app';
+    const absoluteOgImage = seo.ogImage.startsWith('/') ? `${canonicalBase}${seo.ogImage}` : seo.ogImage;
+
     document.title = seo.metaTitle || siteData.content.brandName;
     upsertMeta('meta[name="description"]', 'name', 'description', seo.metaDescription);
     upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.ogTitle);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.ogDescription);
-    upsertMeta('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', absoluteOgImage);
     upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', seo.siteName);
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.ogTitle);
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.ogDescription);
-    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', absoluteOgImage);
 
     const ldScript = document.getElementById('ld-json-venue');
     if (ldScript) {
@@ -148,8 +163,9 @@ export function useSiteState() {
           '@type': 'EventVenue',
           name: seo.siteName,
           description: seo.metaDescription,
-          url: window.location.origin + window.location.pathname,
-          image: seo.ogImage,
+          url: `${canonicalBase}/`,
+          image: absoluteOgImage,
+          priceRange: '60,000원 ~ 120,000원+',
           address: {
             '@type': 'PostalAddress',
             streetAddress: seo.streetAddress,
@@ -157,9 +173,15 @@ export function useSiteState() {
             addressRegion: seo.addressRegion,
             addressCountry: 'KR',
           },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: 37.211903,
+            longitude: 127.101921,
+          },
           maximumAttendeeCapacity: seo.maxCapacity,
           openingHours: seo.openingHours,
           telephone: seo.telephone,
+          sameAs: ['https://map.naver.com/p/entry/place/1197523258'],
         },
         null,
         2
