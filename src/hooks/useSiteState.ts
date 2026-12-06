@@ -1,0 +1,233 @@
+import { useCallback, useEffect, useState } from 'react';
+import { DEFAULT_SITE_DATA } from '../data/defaultSiteData';
+import {
+  AppSiteData,
+  PostItem,
+  ReservationInquiry,
+  SeoConfig,
+  SiteContent,
+  SpaceZone,
+  ThemeConfig,
+} from '../types/site';
+
+const STORAGE_KEY = 'daily_garden_site_v2';
+const LEGACY_STORAGE_KEY = 'daily_garden_site_v1';
+
+function loadInitialData(): AppSiteData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw) as Partial<AppSiteData>;
+        return {
+          ...DEFAULT_SITE_DATA,
+          theme: { ...DEFAULT_SITE_DATA.theme, ...(legacy.theme ?? {}) },
+          inquiries: Array.isArray(legacy.inquiries) ? legacy.inquiries : [],
+        };
+      }
+      return DEFAULT_SITE_DATA;
+    }
+    const parsed = JSON.parse(raw) as Partial<AppSiteData>;
+    return {
+      theme: { ...DEFAULT_SITE_DATA.theme, ...(parsed.theme ?? {}) },
+      content: {
+        ...DEFAULT_SITE_DATA.content,
+        ...(parsed.content ?? {}),
+        socialLinks: {
+          ...DEFAULT_SITE_DATA.content.socialLinks,
+          ...(parsed.content?.socialLinks ?? {}),
+        },
+      },
+      spaces: Array.isArray(parsed.spaces) && parsed.spaces.length > 0 ? parsed.spaces : DEFAULT_SITE_DATA.spaces,
+      posts: Array.isArray(parsed.posts) ? parsed.posts : DEFAULT_SITE_DATA.posts,
+      seo: { ...DEFAULT_SITE_DATA.seo, ...(parsed.seo ?? {}) },
+      inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
+    };
+  } catch {
+    return DEFAULT_SITE_DATA;
+  }
+}
+
+function getRadiusPx(style: ThemeConfig['radiusStyle']): string {
+  if (style === 'sharp') return '2px';
+  if (style === 'arch') return '18px';
+  return '8px';
+}
+
+function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
+  let el = document.head.querySelector(selector) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+export function useSiteState() {
+  const [siteData, setSiteData] = useState<AppSiteData>(loadInitialData);
+
+  // Persist to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    } catch {
+      // Ignore storage quota errors if user uploads huge base64 images
+    }
+  }, [siteData]);
+
+  // Apply CSS variables & fonts dynamically
+  useEffect(() => {
+    const root = document.documentElement;
+    const { theme } = siteData;
+    root.style.setProperty('--dg-bg', theme.backgroundColor);
+    root.style.setProperty('--dg-surface', theme.surfaceColor);
+    root.style.setProperty('--dg-card', theme.cardColor);
+    root.style.setProperty('--dg-text', theme.textColor);
+    root.style.setProperty('--dg-muted', theme.mutedColor);
+    root.style.setProperty('--dg-accent', theme.accentColor);
+    root.style.setProperty('--dg-accent-hover', theme.accentHoverColor);
+    root.style.setProperty('--dg-accent-soft', theme.accentSoftColor);
+    root.style.setProperty('--dg-border', theme.borderColor);
+    root.style.setProperty('--dg-font-display', theme.displayFont);
+    root.style.setProperty('--dg-font-body', theme.bodyFont);
+    root.style.setProperty('--dg-radius', getRadiusPx(theme.radiusStyle));
+  }, [siteData.theme]);
+
+  // Sync SEO metadata & Schema.org JSON-LD to document.head
+  useEffect(() => {
+    const { seo } = siteData;
+    document.title = seo.metaTitle || siteData.content.brandName;
+    upsertMeta('meta[name="description"]', 'name', 'description', seo.metaDescription);
+    upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.ogTitle);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.ogDescription);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
+    upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', seo.siteName);
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.ogTitle);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.ogDescription);
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
+
+    const ldScript = document.getElementById('ld-json-venue');
+    if (ldScript) {
+      ldScript.textContent = JSON.stringify(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'EventVenue',
+          name: seo.siteName,
+          description: seo.metaDescription,
+          url: window.location.origin + window.location.pathname,
+          image: seo.ogImage,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: seo.streetAddress,
+            addressLocality: seo.addressLocality,
+            addressRegion: seo.addressRegion,
+            addressCountry: 'KR',
+          },
+          maximumAttendeeCapacity: seo.maxCapacity,
+          openingHours: seo.openingHours,
+          telephone: seo.telephone,
+        },
+        null,
+        2
+      );
+    }
+  }, [siteData.seo, siteData.content.brandName]);
+
+  const updateTheme = useCallback((partial: Partial<ThemeConfig>) => {
+    setSiteData((prev) => ({
+      ...prev,
+      theme: { ...prev.theme, ...partial },
+    }));
+  }, []);
+
+  const setFullTheme = useCallback((theme: ThemeConfig) => {
+    setSiteData((prev) => ({ ...prev, theme }));
+  }, []);
+
+  const updateContent = useCallback((partial: Partial<SiteContent>) => {
+    setSiteData((prev) => ({
+      ...prev,
+      content: { ...prev.content, ...partial },
+    }));
+  }, []);
+
+  const updateSpace = useCallback((spaceId: string, partial: Partial<SpaceZone>) => {
+    setSiteData((prev) => ({
+      ...prev,
+      spaces: prev.spaces.map((s) => (s.id === spaceId ? { ...s, ...partial } : s)),
+    }));
+  }, []);
+
+  const createPost = useCallback((post: Omit<PostItem, 'id'>) => {
+    const newPost: PostItem = {
+      ...post,
+      id: `post-${Date.now()}`,
+    };
+    setSiteData((prev) => ({
+      ...prev,
+      posts: [newPost, ...prev.posts],
+    }));
+    return newPost;
+  }, []);
+
+  const updatePost = useCallback((postId: string, partial: Partial<PostItem>) => {
+    setSiteData((prev) => ({
+      ...prev,
+      posts: prev.posts.map((p) => (p.id === postId ? { ...p, ...partial } : p)),
+    }));
+  }, []);
+
+  const deletePost = useCallback((postId: string) => {
+    setSiteData((prev) => ({
+      ...prev,
+      posts: prev.posts.filter((p) => p.id !== postId),
+    }));
+  }, []);
+
+  const updateSeo = useCallback((partial: Partial<SeoConfig>) => {
+    setSiteData((prev) => ({
+      ...prev,
+      seo: { ...prev.seo, ...partial },
+    }));
+  }, []);
+
+  const addInquiry = useCallback((inquiry: Omit<ReservationInquiry, 'id' | 'createdAt'>) => {
+    const record: ReservationInquiry = {
+      ...inquiry,
+      id: `inq-${Date.now()}`,
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+    setSiteData((prev) => ({
+      ...prev,
+      inquiries: [record, ...prev.inquiries],
+    }));
+    return record;
+  }, []);
+
+  const importSiteData = useCallback((incoming: AppSiteData) => {
+    setSiteData(incoming);
+  }, []);
+
+  const resetToDefault = useCallback(() => {
+    localStorage.removeItem(STORAGE_KEY);
+    setSiteData(DEFAULT_SITE_DATA);
+  }, []);
+
+  return {
+    siteData,
+    updateTheme,
+    setFullTheme,
+    updateContent,
+    updateSpace,
+    createPost,
+    updatePost,
+    deletePost,
+    updateSeo,
+    addInquiry,
+    importSiteData,
+    resetToDefault,
+  };
+}

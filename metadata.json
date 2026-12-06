@@ -1,0 +1,8 @@
+{
+  "name": "파티룸 데일리가든",
+  "description": "도심 속 프라이빗 정원과 아이보리 무드의 감각적인 공간, 파티룸 데일리가든 공식 웹사이트 및 맞춤 디자인·콘텐츠 관리 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

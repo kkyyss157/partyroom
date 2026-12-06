@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --dg-bg: #FAF7F2;
+  --dg-surface: #F2ECE1;
+  --dg-card: #FFFFFF;
+  --dg-text: #1E1824;
+  --dg-muted: #655D6D;
+  --dg-accent: #5E2B97;
+  --dg-accent-hover: #4A1D7A;
+  --dg-accent-soft: #EFE8F8;
+  --dg-border: #E5DEC9;
+  --dg-font-display: 'Noto Serif KR', 'Cormorant Garamond', serif;
+  --dg-font-body: 'Noto Sans KR', sans-serif;
+  --dg-radius: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--dg-bg);
+  color: var(--dg-text);
+  font-family: var(--dg-font-body);
+}
+
+body {
+  background-color: var(--dg-bg);
+  color: var(--dg-text);
+  font-family: var(--dg-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--dg-font-display);
+}
+
+.font-body {
+  font-family: var(--dg-font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
