@@ -136,6 +136,14 @@ export function useSiteState() {
     root.style.setProperty('--dg-font-display', theme.displayFont);
     root.style.setProperty('--dg-font-body', theme.bodyFont);
     root.style.setProperty('--dg-radius', getRadiusPx(theme.radiusStyle));
+    root.style.setProperty('--dg-hero-size-desktop', `${theme.heroTitleSizeDesktop ?? 55}px`);
+    root.style.setProperty('--dg-hero-size-mobile', `${theme.heroTitleSizeMobile ?? 34}px`);
+    root.style.setProperty('--dg-section-title-size', `${theme.sectionTitleSize ?? 30}px`);
+    root.style.setProperty('--dg-body-size', `${theme.bodyFontSize ?? 16}px`);
+    root.style.setProperty('--dg-title-leading', String(theme.titleLineHeight ?? 1.2));
+    root.style.setProperty('--dg-body-leading', String(theme.bodyLineHeight ?? 1.75));
+    root.style.setProperty('--dg-section-py', `${theme.sectionPaddingY ?? 68}px`);
+    root.style.setProperty('--dg-card-p', `${theme.cardPadding ?? 24}px`);
   }, [siteData.theme]);
 
   // Sync SEO metadata & Schema.org JSON-LD to document.head

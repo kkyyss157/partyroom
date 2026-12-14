@@ -83,6 +83,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Netlify Forms detection for SPA booking inquiries -->
+    <form name="booking-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="booking-inquiry" />
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="text" name="date" />
+      <input type="text" name="timeSlot" />
+      <input type="number" name="guestCount" />
+      <input type="text" name="spaceName" />
+      <input type="text" name="purpose" />
+      <textarea name="message"></textarea>
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

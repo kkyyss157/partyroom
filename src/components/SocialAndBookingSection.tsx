@@ -1,4 +1,4 @@
-import { CalendarCheck2, CheckCircle2, Copy, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { CalendarCheck2, CheckCircle2, Copy, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { GENERATED_IMAGES } from '../data/defaultSiteData';
 import { ReservationInquiry, SiteContent, SpaceZone } from '../types/site';
@@ -31,6 +31,7 @@ export function SocialAndBookingSection({
   const [submitted, setSubmitted] = useState(false);
   const [lastSummaryText, setLastSummaryText] = useState('');
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [alertDispatched, setAlertDispatched] = useState(false);
 
   const naverBookingUrl =
     content.socialLinks.naverBookingUrl ||
@@ -82,6 +83,67 @@ export function SocialAndBookingSection({
       setCopiedSummary(false);
     }
 
+    let dispatched = false;
+
+    // 1. Netlify Forms submission (automatically notifies owner email/Slack in Netlify production)
+    try {
+      const formBody = new URLSearchParams({
+        'form-name': 'booking-inquiry',
+        name: name.trim(),
+        phone: phone.trim(),
+        date,
+        timeSlot,
+        guestCount: String(guestCount),
+        spaceName: selectedSpaceName,
+        purpose,
+        message: message.trim(),
+      }).toString();
+
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formBody,
+      });
+      if (res.ok && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+        dispatched = true;
+      }
+    } catch {
+      // Ignore network errors in local preview
+    }
+
+    // 2. Optional custom manager webhook (Slack / Discord / Zapier / Make / Apps Script)
+    const webhookUrl = content.notificationWebhookUrl?.trim();
+    if (webhookUrl) {
+      try {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: summaryText,
+            content: summaryText,
+            brandName: content.brandName,
+            inquiry: {
+              name: name.trim(),
+              phone: phone.trim(),
+              date,
+              timeSlot,
+              guestCount,
+              spaceName: selectedSpaceName,
+              purpose,
+              message: message.trim(),
+            },
+          }),
+        });
+        if (res.ok) {
+          dispatched = true;
+        }
+      } catch {
+        // Ignore webhook CORS/network errors silently
+      }
+    }
+
+    setAlertDispatched(dispatched);
+
     onSubmitInquiry({
       name: name.trim(),
       phone: phone.trim(),
@@ -110,7 +172,7 @@ export function SocialAndBookingSection({
   ];
 
   return (
-    <section id="social-booking" className="py-14 sm:py-20">
+    <section id="social-booking" className="dg-section-pad">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-16">
         {/* Social Media Integration Showcase */}
         <div className="space-y-8">
@@ -120,7 +182,7 @@ export function SocialAndBookingSection({
                 공간 아카이브 · 네이버 연동
               </p>
               <h2
-                className="font-display text-2xl sm:text-3xl font-semibold"
+                className="font-display dg-section-title font-semibold"
                 style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
               >
                 실제 공간 갤러리
@@ -181,13 +243,13 @@ export function SocialAndBookingSection({
                 네이버 예약 연동 · 오시는 길
               </p>
               <h2
-                className="font-display text-2xl sm:text-3xl font-semibold"
+                className="font-display dg-section-title font-semibold"
                 style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
               >
                 실시간 일정 확인 및 예약
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
-                네이버 예약 시스템을 통해 실시간 잔여 일정 확인과 즉시 예약·결제가 가능하며, 예약 확정 시 네이버 알림·톡톡으로 바로 안내해 드립니다.
+                네이버 예약에서 실시간 일정 확인과 즉시 예약·결제가 가능하며, 예약 확정 시 네이버 스마트플레이스 앱 푸시·톡톡·문자로 담당자에게 즉시 알림이 전송됩니다. 아래 폼으로 사전 문의를 남기시면 담당자 알림 접수와 함께 네이버 예약 화면으로 연결됩니다.
               </p>
             </div>
 
@@ -314,11 +376,11 @@ export function SocialAndBookingSection({
                 <div className="text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 mx-auto" style={{ color: 'var(--dg-accent)' }} />
                   <h3 className="font-display text-xl font-semibold" style={{ color: 'var(--dg-text)' }}>
-                    예약 요청 메모가 준비되었습니다
+                    {alertDispatched ? '예약 요청이 담당자 알림과 함께 접수되었습니다' : '예약 요청 메모가 준비되었습니다'}
                   </h3>
                   <p className="text-sm max-w-md mx-auto leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
                     {copiedSummary
-                      ? '입력하신 예약 정보가 클립보드에 자동 복사되었습니다. 아래 버튼을 눌러 네이버 예약 요청사항 또는 톡톡에 그대로 붙여넣고 최종 예약을 완료해 주세요.'
+                      ? '예약 정보가 클립보드에 자동 복사되었으며 홈페이지 예약 접수 내역이 기록되었습니다. 아래 버튼으로 네이버 예약 페이지에서 최종 일정을 확정해 주세요.'
                       : '아래 버튼을 눌러 네이버 예약 페이지에서 날짜와 패키지를 선택해 최종 예약을 확정해 주세요.'}
                   </p>
                 </div>
@@ -352,6 +414,40 @@ export function SocialAndBookingSection({
                     <span>네이버 예약 페이지에서 확정하기</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
+
+                  {content.naverTalkUrl?.trim() && (
+                    <a
+                      href={content.naverTalkUrl.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-medium border"
+                      style={{
+                        borderColor: 'var(--dg-border)',
+                        color: 'var(--dg-text)',
+                        borderRadius: 'var(--dg-radius)',
+                      }}
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>네이버 톡톡으로 알리기</span>
+                    </a>
+                  )}
+
+                  {content.managerEmail?.trim() && (
+                    <a
+                      href={`mailto:${encodeURIComponent(content.managerEmail.trim())}?subject=${encodeURIComponent(
+                        `[${content.brandName}] 예약 문의 알림`
+                      )}&body=${encodeURIComponent(lastSummaryText)}`}
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-medium border"
+                      style={{
+                        borderColor: 'var(--dg-border)',
+                        color: 'var(--dg-text)',
+                        borderRadius: 'var(--dg-radius)',
+                      }}
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>이메일로 바로 보내기</span>
+                    </a>
+                  )}
 
                   <button
                     type="button"
@@ -581,7 +677,7 @@ export function SocialAndBookingSection({
                     e.currentTarget.style.backgroundColor = 'var(--dg-accent)';
                   }}
                 >
-                  예약 메모 복사 후 네이버 예약 진행하기
+                  예약 접수 및 담당자 알림 · 네이버 예약 진행
                 </button>
               </form>
             )}

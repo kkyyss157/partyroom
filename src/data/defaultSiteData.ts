@@ -227,6 +227,9 @@ export const DEFAULT_SITE_DATA: AppSiteData = {
     email: '동탄 이든앤스페이스 4층 단독 대관',
     parkingNote: '건물 지하 주차장 1대 무료 지원 (퇴실 1시간 전 차량번호 등록 필수) · 지하 2층 47번 기둥 맞은편 9호기 엘리베이터 이용',
     footerNote: '© 2026 파티룸 데일리가든 (경기도 화성시 동탄영천로 105 이든앤스페이스 4층). 프라이빗 단독 대관 운영.',
+    notificationWebhookUrl: '',
+    managerEmail: '',
+    naverTalkUrl: '',
     socialLinks: {
       instagramUrl: 'https://instagram.com',
       instagramHandle: '@dailygarden_dongtan',

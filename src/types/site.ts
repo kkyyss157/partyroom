@@ -16,6 +16,14 @@ export interface ThemeConfig {
   displayFont: string;
   bodyFont: string;
   radiusStyle: RadiusStyle;
+  heroTitleSizeDesktop?: number;
+  heroTitleSizeMobile?: number;
+  sectionTitleSize?: number;
+  bodyFontSize?: number;
+  titleLineHeight?: number;
+  bodyLineHeight?: number;
+  sectionPaddingY?: number;
+  cardPadding?: number;
 }
 
 export interface ThemePreset {
@@ -55,6 +63,9 @@ export interface SiteContent {
   email: string;
   parkingNote: string;
   footerNote: string;
+  notificationWebhookUrl?: string;
+  managerEmail?: string;
+  naverTalkUrl?: string;
   socialLinks: SocialLinks;
 }
 

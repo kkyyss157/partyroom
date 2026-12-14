@@ -13,6 +13,14 @@
   --dg-font-display: 'Noto Serif KR', 'Cormorant Garamond', serif;
   --dg-font-body: 'Noto Sans KR', sans-serif;
   --dg-radius: 8px;
+  --dg-hero-size-mobile: 34px;
+  --dg-hero-size-desktop: 55px;
+  --dg-section-title-size: 30px;
+  --dg-body-size: 16px;
+  --dg-title-leading: 1.2;
+  --dg-body-leading: 1.75;
+  --dg-section-py: 68px;
+  --dg-card-p: 24px;
 }
 
 html {
@@ -40,6 +48,36 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.dg-hero-title {
+  font-size: var(--dg-hero-size-mobile);
+  line-height: var(--dg-title-leading);
+}
+
+@media (min-width: 640px) {
+  .dg-hero-title {
+    font-size: var(--dg-hero-size-desktop);
+  }
+}
+
+.dg-section-title {
+  font-size: clamp(20px, 3vw, var(--dg-section-title-size));
+  line-height: var(--dg-title-leading);
+}
+
+.dg-body-text {
+  font-size: var(--dg-body-size);
+  line-height: var(--dg-body-leading);
+}
+
+.dg-section-pad {
+  padding-top: var(--dg-section-py);
+  padding-bottom: var(--dg-section-py);
+}
+
+.dg-card-pad {
+  padding: var(--dg-card-p);
 }
 
 @media (prefers-reduced-motion: reduce) {

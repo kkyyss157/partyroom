@@ -16,7 +16,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
   return (
     <>
       {/* Brand Philosophy / About Section */}
-      <section id="about" className="py-14 sm:py-20 border-b" style={{ borderColor: 'var(--dg-border)' }}>
+      <section id="about" className="dg-section-pad border-b" style={{ borderColor: 'var(--dg-border)' }}>
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             <div className="lg:col-span-5 space-y-3">
@@ -24,7 +24,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
                 {content.aboutKicker}
               </p>
               <h2
-                className="font-display text-2xl sm:text-3xl font-semibold leading-snug whitespace-pre-line break-keep"
+                className="font-display dg-section-title font-semibold whitespace-pre-line break-keep"
                 style={{ color: 'var(--dg-text)', wordBreak: 'keep-all' }}
               >
                 {content.aboutTitle}
@@ -32,10 +32,16 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
             </div>
 
             <div className="lg:col-span-7 space-y-5 max-w-prose">
-              <p className="text-lg font-medium leading-relaxed" style={{ color: 'var(--dg-text)' }}>
+              <p
+                className="text-lg font-medium leading-relaxed whitespace-pre-line break-keep"
+                style={{ color: 'var(--dg-text)', wordBreak: 'keep-all' }}
+              >
                 {content.aboutLead}
               </p>
-              <p className="text-[15px] sm:text-base leading-[1.8]" style={{ color: 'var(--dg-muted)' }}>
+              <p
+                className="dg-body-text whitespace-pre-line break-keep"
+                style={{ color: 'var(--dg-muted)', wordBreak: 'keep-all' }}
+              >
                 {content.aboutBody}
               </p>
             </div>
@@ -44,7 +50,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
       </section>
 
       {/* Curated Spaces Section */}
-      <section id="spaces" className="py-14 sm:py-20 border-b" style={{ borderColor: 'var(--dg-border)' }}>
+      <section id="spaces" className="dg-section-pad border-b" style={{ borderColor: 'var(--dg-border)' }}>
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
@@ -52,7 +58,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
                 공간 큐레이션
               </p>
               <h2
-                className="font-display text-2xl sm:text-3xl font-semibold"
+                className="font-display dg-section-title font-semibold"
                 style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
               >
                 세 가지 무드의 프라이빗 존
@@ -204,7 +210,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
                   key={space.id}
                   type="button"
                   onClick={() => setSelectedSpaceId(space.id)}
-                  className="text-left border p-5 transition-colors duration-150 space-y-2"
+                  className="text-left border dg-card-pad transition-colors duration-150 space-y-2"
                   style={{
                     backgroundColor: isSelected ? 'var(--dg-surface)' : 'var(--dg-card)',
                     borderColor: isSelected ? 'var(--dg-accent)' : 'var(--dg-border)',

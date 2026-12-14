@@ -264,7 +264,7 @@ export function StudioDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-black/20"
       role="dialog"
       aria-modal="true"
       aria-label="사이트 관리 및 디자인 스튜디오"
@@ -294,8 +294,8 @@ export function StudioDrawer({
         <div className="px-6 pt-3 border-b border-stone-200 flex items-center gap-1 overflow-x-auto bg-white">
           {[
             { id: 'posts' as const, label: '게시글 관리', icon: FileText },
-            { id: 'content' as const, label: '텍스트·이미지', icon: ImageIcon },
-            { id: 'theme' as const, label: '테마·색상·폰트', icon: Palette },
+            { id: 'content' as const, label: '문구·줄바꿈·사진', icon: ImageIcon },
+            { id: 'theme' as const, label: '글자·줄·칸·테마', icon: Palette },
             { id: 'seo' as const, label: 'SEO·소셜 도구', icon: Globe },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -665,22 +665,28 @@ export function StudioDrawer({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-stone-700">메인 헤드라인</label>
-                  <input
-                    type="text"
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-medium text-stone-700">메인 헤드라인</label>
+                    <span className="text-[11px] text-stone-400">Enter 키로 원하는 위치 줄바꿈</span>
+                  </div>
+                  <textarea
+                    rows={2}
                     value={siteData.content.heroTitle}
                     onChange={(e) => onUpdateContent({ heroTitle: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md"
+                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md leading-relaxed"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-stone-700">메인 소개 문구</label>
+                  <div className="flex items-center justify-between">
+                    <label className="block text-xs font-medium text-stone-700">메인 소개 문구</label>
+                    <span className="text-[11px] text-stone-400">Enter 키로 줄바꿈 가능</span>
+                  </div>
                   <textarea
                     rows={3}
                     value={siteData.content.heroSubtitle}
                     onChange={(e) => onUpdateContent({ heroSubtitle: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md"
+                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md leading-relaxed"
                   />
                 </div>
 
@@ -735,6 +741,50 @@ export function StudioDrawer({
                       />
                     </label>
                   </div>
+                </div>
+              </div>
+
+              {/* About / Brand Philosophy Section Text & Line Break Editor */}
+              <div className="space-y-3 pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-bold text-stone-900">공간 철학(중간 소개 영역) 문구·줄바꿈</h3>
+                  <span className="text-[11px] text-stone-400">Enter 키로 윗줄/아랫줄 구분</span>
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-stone-700">소제목 라벨</label>
+                  <input
+                    type="text"
+                    value={siteData.content.aboutKicker}
+                    onChange={(e) => onUpdateContent({ aboutKicker: e.target.value })}
+                    className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-stone-700">소개 큰 제목 (Enter로 줄바꿈)</label>
+                  <textarea
+                    rows={2}
+                    value={siteData.content.aboutTitle}
+                    onChange={(e) => onUpdateContent({ aboutTitle: e.target.value })}
+                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md leading-relaxed"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-stone-700">강조 요약 문장</label>
+                  <textarea
+                    rows={2}
+                    value={siteData.content.aboutLead}
+                    onChange={(e) => onUpdateContent({ aboutLead: e.target.value })}
+                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md leading-relaxed"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-stone-700">본문 설명</label>
+                  <textarea
+                    rows={3}
+                    value={siteData.content.aboutBody}
+                    onChange={(e) => onUpdateContent({ aboutBody: e.target.value })}
+                    className="w-full px-3 py-2 text-sm border border-stone-300 rounded-md leading-relaxed"
+                  />
                 </div>
               </div>
 
@@ -904,6 +954,52 @@ export function StudioDrawer({
                   </div>
                 </div>
               </div>
+
+              {/* Manager Booking Notification Settings */}
+              <div className="space-y-3 pt-4 border-t border-stone-200">
+                <div>
+                  <h3 className="text-sm font-bold text-stone-900">담당자 예약 알림 연동 설정</h3>
+                  <p className="text-[11px] text-stone-500">
+                    Netlify 배포 시 예약 폼 접수 내역이 자동 수집되며, 웹훅·톡톡·이메일을 입력하면 즉시 알림을 받을 수 있습니다.
+                  </p>
+                </div>
+                <div className="space-y-2.5">
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-stone-700">
+                      실시간 알림 웹훅 URL (슬랙·디스코드·구글 앱스 스크립트 등)
+                    </label>
+                    <input
+                      type="url"
+                      value={siteData.content.notificationWebhookUrl ?? ''}
+                      onChange={(e) => onUpdateContent({ notificationWebhookUrl: e.target.value })}
+                      placeholder="https://hooks.slack.com/services/... (선택 입력)"
+                      className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="block text-xs font-medium text-stone-700">네이버 톡톡 1:1 채팅 링크</label>
+                      <input
+                        type="url"
+                        value={siteData.content.naverTalkUrl ?? ''}
+                        onChange={(e) => onUpdateContent({ naverTalkUrl: e.target.value })}
+                        placeholder="https://talk.naver.com/... (선택)"
+                        className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="block text-xs font-medium text-stone-700">담당자 수신 이메일</label>
+                      <input
+                        type="email"
+                        value={siteData.content.managerEmail ?? ''}
+                        onChange={(e) => onUpdateContent({ managerEmail: e.target.value })}
+                        placeholder="예약 알림 받을 이메일 (선택)"
+                        className="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-md"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
@@ -983,6 +1079,181 @@ export function StudioDrawer({
                       />
                     </label>
                   ))}
+                </div>
+              </div>
+
+              {/* Easy Font Size, Line Height & Spacing Sliders */}
+              <div className="space-y-4 pt-4 border-t border-stone-200">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-stone-900">글자 크기 · 줄간격 · 칸(여백) 조절</h3>
+                    <p className="text-[11px] text-stone-500">슬라이더를 움직이면 왼쪽 실제 화면에 즉시 반영됩니다.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onUpdateTheme({
+                        heroTitleSizeDesktop: 55,
+                        heroTitleSizeMobile: 34,
+                        sectionTitleSize: 30,
+                        bodyFontSize: 16,
+                        titleLineHeight: 1.2,
+                        bodyLineHeight: 1.75,
+                        sectionPaddingY: 68,
+                        cardPadding: 24,
+                      });
+                      showToast('글자 크기·줄간격·칸 여백이 기본값으로 복원되었습니다.');
+                    }}
+                    className="px-2.5 py-1 text-[11px] font-medium border border-stone-300 rounded hover:bg-stone-50 shrink-0"
+                  >
+                    크기·여백 초기화
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>PC 메인 제목 크기</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.heroTitleSizeDesktop ?? 55}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={32}
+                      max={72}
+                      step={1}
+                      value={siteData.theme.heroTitleSizeDesktop ?? 55}
+                      onChange={(e) => onUpdateTheme({ heroTitleSizeDesktop: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>모바일 메인 제목 크기</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.heroTitleSizeMobile ?? 34}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={22}
+                      max={48}
+                      step={1}
+                      value={siteData.theme.heroTitleSizeMobile ?? 34}
+                      onChange={(e) => onUpdateTheme({ heroTitleSizeMobile: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>중간 섹션 제목 크기</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.sectionTitleSize ?? 30}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={20}
+                      max={44}
+                      step={1}
+                      value={siteData.theme.sectionTitleSize ?? 30}
+                      onChange={(e) => onUpdateTheme({ sectionTitleSize: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>본문 글자 크기</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.bodyFontSize ?? 16}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={13}
+                      max={20}
+                      step={1}
+                      value={siteData.theme.bodyFontSize ?? 16}
+                      onChange={(e) => onUpdateTheme({ bodyFontSize: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>제목 줄간격</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {(siteData.theme.titleLineHeight ?? 1.2).toFixed(2)}배
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1.05}
+                      max={1.8}
+                      step={0.05}
+                      value={siteData.theme.titleLineHeight ?? 1.2}
+                      onChange={(e) => onUpdateTheme({ titleLineHeight: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>본문 줄간격</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {(siteData.theme.bodyLineHeight ?? 1.75).toFixed(2)}배
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1.35}
+                      max={2.2}
+                      step={0.05}
+                      value={siteData.theme.bodyLineHeight ?? 1.75}
+                      onChange={(e) => onUpdateTheme({ bodyLineHeight: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>구역(섹션) 위아래 여백</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.sectionPaddingY ?? 68}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={32}
+                      max={112}
+                      step={4}
+                      value={siteData.theme.sectionPaddingY ?? 68}
+                      onChange={(e) => onUpdateTheme({ sectionPaddingY: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
+
+                  <label className="p-3 border border-stone-200 rounded-lg bg-stone-50/70 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-medium text-stone-700">
+                      <span>카드 칸 안쪽 여백</span>
+                      <span className="tabular-nums font-bold text-purple-800">
+                        {siteData.theme.cardPadding ?? 24}px
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={16}
+                      max={40}
+                      step={2}
+                      value={siteData.theme.cardPadding ?? 24}
+                      onChange={(e) => onUpdateTheme({ cardPadding: Number(e.target.value) })}
+                      className="w-full accent-purple-800 cursor-pointer"
+                    />
+                  </label>
                 </div>
               </div>
 

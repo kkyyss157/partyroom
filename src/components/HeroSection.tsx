@@ -21,10 +21,8 @@ export function HeroSection({ content, onOpenStudio }: HeroSectionProps) {
               {content.heroKicker}
             </p>
             <h1
-              className="font-display font-semibold tracking-tight leading-[1.2] break-keep"
+              className="font-display dg-hero-title font-semibold tracking-tight whitespace-pre-line break-keep"
               style={{
-                fontSize: '54.9231px',
-                fontFamily: "'Noto Serif KR'",
                 color: 'var(--dg-text)',
                 textWrap: 'balance',
                 wordBreak: 'keep-all',
@@ -36,8 +34,8 @@ export function HeroSection({ content, onOpenStudio }: HeroSectionProps) {
 
           <div className="lg:col-span-5 space-y-6">
             <p
-              className="text-base sm:text-[17px] leading-relaxed"
-              style={{ color: 'var(--dg-muted)' }}
+              className="dg-body-text whitespace-pre-line break-keep"
+              style={{ color: 'var(--dg-muted)', wordBreak: 'keep-all' }}
             >
               {content.heroSubtitle}
             </p>
@@ -95,10 +93,15 @@ export function HeroSection({ content, onOpenStudio }: HeroSectionProps) {
             />
           </div>
           <figcaption
-            className="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm"
+            className="flex flex-wrap items-start justify-between gap-4 text-xs sm:text-sm"
             style={{ color: 'var(--dg-muted)' }}
           >
-            <span>{content.heroImageCaption}</span>
+            <div className="space-y-0.5">
+              <p>{content.heroImageCaption}</p>
+              <p className="text-[11px] opacity-75">
+                ※ 위 이미지는 연출된 예시 이미지로 실제 공간과 다를 수 있으며, 실제 사진은 아래 공간 안내 및 갤러리에서 확인하실 수 있습니다.
+              </p>
+            </div>
 
             {/* Workspace Studio Quick Triggers placed cleanly below fold/hero image */}
             <div className="flex flex-wrap items-center gap-4">
@@ -119,7 +122,7 @@ export function HeroSection({ content, onOpenStudio }: HeroSectionProps) {
                 style={{ color: 'var(--dg-accent)' }}
               >
                 <Palette className="w-3.5 h-3.5" />
-                <span>테마·폰트·SEO 커스터마이징</span>
+                <span>글자 크기·줄간격·테마 설정</span>
               </button>
             </div>
           </figcaption>
@@ -127,42 +130,54 @@ export function HeroSection({ content, onOpenStudio }: HeroSectionProps) {
 
         {/* Full-Width 4-Column Operational Summary Strip */}
         <div
-          className="mt-10 grid grid-cols-2 lg:grid-cols-4 border-y divide-y sm:divide-y-0 sm:divide-x"
+          className="mt-10 grid grid-cols-2 lg:grid-cols-4 border-y"
           style={{
             borderColor: 'var(--dg-border)',
             backgroundColor: 'var(--dg-surface)',
             borderRadius: 'var(--dg-radius)',
           }}
         >
-          <div className="p-5 sm:p-6 space-y-1" style={{ borderColor: 'var(--dg-border)' }}>
+          <div className="px-3 py-4 sm:p-6 space-y-1 border-b border-r lg:border-b-0" style={{ borderColor: 'var(--dg-border)' }}>
             <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
               수용 인원
             </p>
-            <p className="text-sm sm:text-base font-semibold tabular-nums" style={{ color: 'var(--dg-text)' }}>
+            <p
+              className="text-[clamp(11.5px,3.2vw,13.5px)] sm:text-base font-semibold tabular-nums whitespace-nowrap tracking-tight sm:tracking-normal"
+              style={{ color: 'var(--dg-text)' }}
+            >
               {content.capacitySummary}
             </p>
           </div>
-          <div className="p-5 sm:p-6 space-y-1" style={{ borderColor: 'var(--dg-border)' }}>
+          <div className="px-3 py-4 sm:p-6 space-y-1 border-b lg:border-b-0 lg:border-r" style={{ borderColor: 'var(--dg-border)' }}>
             <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
               대관 기준
             </p>
-            <p className="text-sm sm:text-base font-semibold tabular-nums" style={{ color: 'var(--dg-text)' }}>
+            <p
+              className="text-[clamp(11.5px,3.2vw,13.5px)] sm:text-base font-semibold tabular-nums whitespace-nowrap tracking-tight sm:tracking-normal"
+              style={{ color: 'var(--dg-text)' }}
+            >
               {content.priceSummary}
             </p>
           </div>
-          <div className="p-5 sm:p-6 space-y-1" style={{ borderColor: 'var(--dg-border)' }}>
+          <div className="px-3 py-4 sm:p-6 space-y-1 border-r" style={{ borderColor: 'var(--dg-border)' }}>
             <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
               운영 시간
             </p>
-            <p className="text-sm sm:text-base font-semibold tabular-nums" style={{ color: 'var(--dg-text)' }}>
+            <p
+              className="text-[clamp(11.5px,3.2vw,13.5px)] sm:text-base font-semibold tabular-nums whitespace-nowrap tracking-tight sm:tracking-normal"
+              style={{ color: 'var(--dg-text)' }}
+            >
               {content.hoursSummary}
             </p>
           </div>
-          <div className="p-5 sm:p-6 space-y-1" style={{ borderColor: 'var(--dg-border)' }}>
+          <div className="px-3 py-4 sm:p-6 space-y-1" style={{ borderColor: 'var(--dg-border)' }}>
             <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
               위치 안내
             </p>
-            <p className="text-sm sm:text-base font-semibold" style={{ color: 'var(--dg-text)' }}>
+            <p
+              className="text-[clamp(11px,3vw,13.5px)] sm:text-base font-semibold whitespace-nowrap tracking-tight sm:tracking-normal"
+              style={{ color: 'var(--dg-text)' }}
+            >
               {content.locationSummary}
             </p>
           </div>

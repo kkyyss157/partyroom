@@ -64,7 +64,7 @@ export function PostsSection({ posts, brandName, onOpenNewPost, onEditPost }: Po
   };
 
   return (
-    <section id="stories" className="py-14 sm:py-20 border-b" style={{ borderColor: 'var(--dg-border)' }}>
+    <section id="stories" className="dg-section-pad border-b" style={{ borderColor: 'var(--dg-border)' }}>
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -73,7 +73,7 @@ export function PostsSection({ posts, brandName, onOpenNewPost, onEditPost }: Po
               파티 스토리 & 매거진
             </p>
             <h2
-              className="font-display text-2xl sm:text-3xl font-semibold"
+              className="font-display dg-section-title font-semibold"
               style={{ color: 'var(--dg-text)', textWrap: 'balance' }}
             >
               데일리가든에 기록된 순간들
