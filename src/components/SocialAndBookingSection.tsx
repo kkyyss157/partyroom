@@ -290,17 +290,20 @@ export function SocialAndBookingSection({
             </div>
 
             <div
-              className="border p-6 space-y-4"
+              className="border p-5 space-y-4"
               style={{
                 backgroundColor: 'var(--dg-surface)',
                 borderColor: 'var(--dg-border)',
                 borderRadius: 'var(--dg-radius)',
               }}
             >
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 mt-1 shrink-0" style={{ color: 'var(--dg-accent)' }} />
-                <div className="space-y-1 text-sm">
-                  <p className="font-medium" style={{ color: 'var(--dg-text)' }}>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--dg-accent)' }} />
+                <div className="space-y-1 min-w-0">
+                  <p
+                    className="font-medium text-[clamp(11px,2.75vw,12.5px)] lg:text-[12.5px] xl:text-[13px] tracking-tight whitespace-nowrap"
+                    style={{ color: 'var(--dg-text)' }}
+                  >
                     {content.address}
                   </p>
                   <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
