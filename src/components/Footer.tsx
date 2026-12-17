@@ -14,20 +14,25 @@ export function Footer({ content, onOpenStudio }: FooterProps) {
         borderColor: 'var(--dg-border)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between gap-8">
-        <div className="space-y-2 max-w-md">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-1.5 min-w-0">
           <p className="font-display text-lg font-semibold" style={{ color: 'var(--dg-text)' }}>
             {content.brandName}
           </p>
-          <p className="text-xs leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
+          <p className="text-xs leading-relaxed break-keep sm:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
             {content.address} · 대표전화 {content.phone} · {content.email}
           </p>
-          <p className="text-xs" style={{ color: 'var(--dg-muted)' }}>
+          <p className="text-xs leading-relaxed break-keep sm:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
             {content.footerNote}
+          </p>
+          <p className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs leading-relaxed" style={{ color: 'var(--dg-muted)' }}>
+            <span>상호명 : 데일리가든</span>
+            <span>대표자 : 서애영</span>
+            <span className="tabular-nums">사업자 번호 : 754-23-01522</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs font-medium" style={{ color: 'var(--dg-muted)' }}>
+        <div className="flex flex-wrap items-center gap-5 text-xs font-medium shrink-0" style={{ color: 'var(--dg-muted)' }}>
           <a href="#about" className="hover:underline underline-offset-4">
             공간 철학
           </a>
