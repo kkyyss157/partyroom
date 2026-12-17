@@ -301,7 +301,7 @@ export function SocialAndBookingSection({
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0" style={{ color: 'var(--dg-accent)' }} />
                 <div className="space-y-1 min-w-0">
                   <p
-                    className="font-medium text-[clamp(11px,2.75vw,12.5px)] lg:text-[12.5px] xl:text-[13px] tracking-tight whitespace-nowrap"
+                    className="font-medium text-xs sm:text-[13px] leading-relaxed tracking-tight break-keep xl:whitespace-nowrap"
                     style={{ color: 'var(--dg-text)' }}
                   >
                     {content.address}
@@ -354,7 +354,7 @@ export function SocialAndBookingSection({
                       className="text-xs flex items-center justify-between gap-2 pb-2 border-b last:border-b-0 last:pb-0"
                       style={{ borderColor: 'var(--dg-border)', color: 'var(--dg-muted)' }}
                     >
-                      <span className="truncate">
+                      <span className="break-keep">
                         {inq.name}님 · {inq.purpose} ({inq.guestCount}인)
                       </span>
                       <span className="tabular-nums shrink-0">{inq.date}</span>

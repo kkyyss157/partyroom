@@ -226,7 +226,7 @@ export function SpacesSection({ content, spaces, onSelectSpaceForBooking }: Spac
                   <p className="font-display text-base font-semibold" style={{ color: 'var(--dg-text)' }}>
                     {space.name}
                   </p>
-                  <p className="text-xs line-clamp-2" style={{ color: 'var(--dg-muted)' }}>
+                  <p className="text-xs leading-relaxed break-keep" style={{ color: 'var(--dg-muted)' }}>
                     {space.capacity} · {space.area}
                   </p>
                 </button>

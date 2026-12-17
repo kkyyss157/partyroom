@@ -125,7 +125,7 @@ export function PostsSection({ posts, brandName, onOpenNewPost, onEditPost }: Po
 
         {/* Category Filter Tabs */}
         <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-1"
+          className="flex flex-wrap items-center gap-1.5"
           role="tablist"
           aria-label="게시글 카테고리"
         >
@@ -351,7 +351,7 @@ export function PostsSection({ posts, brandName, onOpenNewPost, onEditPost }: Po
                           </button>
                         </h3>
 
-                        <p className="text-sm leading-relaxed line-clamp-2" style={{ color: 'var(--dg-muted)' }}>
+                        <p className="text-sm leading-relaxed break-keep" style={{ color: 'var(--dg-muted)' }}>
                           {post.summary}
                         </p>
                       </div>

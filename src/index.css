@@ -34,6 +34,9 @@ body {
   background-color: var(--dg-bg);
   color: var(--dg-text);
   font-family: var(--dg-font-body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -51,13 +54,13 @@ body {
 }
 
 .dg-hero-title {
-  font-size: var(--dg-hero-size-mobile);
+  font-size: clamp(24px, 7.2vw, var(--dg-hero-size-mobile));
   line-height: var(--dg-title-leading);
 }
 
 @media (min-width: 640px) {
   .dg-hero-title {
-    font-size: var(--dg-hero-size-desktop);
+    font-size: clamp(32px, 5vw, var(--dg-hero-size-desktop));
   }
 }
 

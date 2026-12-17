@@ -19,10 +19,10 @@ export function Footer({ content, onOpenStudio }: FooterProps) {
           <p className="font-display text-lg font-semibold" style={{ color: 'var(--dg-text)' }}>
             {content.brandName}
           </p>
-          <p className="text-xs leading-relaxed break-keep sm:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
+          <p className="text-xs leading-relaxed break-keep xl:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
             {content.address} · 대표전화 {content.phone} · {content.email}
           </p>
-          <p className="text-xs leading-relaxed break-keep sm:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
+          <p className="text-xs leading-relaxed break-keep xl:whitespace-nowrap" style={{ color: 'var(--dg-muted)' }}>
             {content.footerNote}
           </p>
           <p className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs leading-relaxed" style={{ color: 'var(--dg-muted)' }}>

@@ -372,7 +372,7 @@ export function StudioDrawer({
                               <span className="tabular-nums">{post.publishedAt}</span> ·{' '}
                               <span>{post.published ? '공개중' : '임시저장'}</span>
                             </p>
-                            <p className="text-sm font-semibold text-stone-900 truncate">{post.title}</p>
+                            <p className="text-sm font-semibold text-stone-900 break-keep leading-snug">{post.title}</p>
                           </div>
                         </div>
 
